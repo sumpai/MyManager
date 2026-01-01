@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Produits | MyManager</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MyManager</div>
+    <div class="nav-actions">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="../../dashboard.html">Dashboard</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="../categories/categories.html">Catégories</a></li>
+        <li><a href="../suppliers/suppliers.html">Fournisseurs</a></li>
+        <li><a href="../customers/customers.html">Clients</a></li>
+        <li><a href="../orders/orders.html">Commandes</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+      <h1>Produits</h1>
+
+		<form id="productForm" class="form">
+			<input type="text" id="name" placeholder="Nom du produit" required>
+			<input type="number" id="price" placeholder="Prix" required>
+			<input type="number" id="stock" placeholder="Stock" required>
+			<button type="submit">Ajouter</button>
+		</form>
+
+	<div class="table-controls">
+		<input type="text" id="searchInput" placeholder="Rechercher un produit">
+
+		<select id="sortSelect">
+			<option value="">Trier par ID</option>
+			<option value="name">Trier par Nom</option>
+			<option value="price">Trier par Prix</option>
+		</select>
+	</div>
+	
+	<div class="table-actions">
+		<button id="exportCSVBtn">Exporter CSV</button>
+	</div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Stock</th>
+			<th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsTableBody">
+          <!-- JS injecte ici -->
+        </tbody>
+      </table>
+	  
+	<div class="pagination">
+		<button id="prevBtn">Précédent</button>
+		<span id="pageInfo"></span>
+		<button id="nextBtn">Suivant</button>
+	</div>
+
+    </main>
+  </div>
+
+  <script src="../../assets/js/auth.js"></script>
+  <script src="products.js"></script>
+</body>
+</html>

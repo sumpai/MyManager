@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>MyManager | Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MyManager</div>
+
+    <div class="nav-actions">
+      <select id="languageSelect">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="ar">AR</option>
+      </select>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="modules/products/products.html">Produits</a></li>
+        <li><a href="modules/categories/categories.html">Catégories</a></li>
+        <li><a href="modules/suppliers/suppliers.html">Fournisseurs</a></li>
+        <li><a href="modules/customers/customers.html">Clients</a></li>
+        <li><a href="modules/orders/orders.html">Commandes</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+      <h1>Dashboard</h1>
+      <p>Bienvenue dans le backoffice MyManager.</p>
+    </main>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
