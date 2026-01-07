@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Clients - MyManager</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MyManager</div>
+  <button id="logoutBtn">Logout</button>
+</nav>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <ul>
+        <li><a href="../../dashboard.html">Dashboard</a></li>
+        <li><a href="../products/products.html">Produits</a></li>
+        <li><a href="../categories/categories.html">Catégories</a></li>
+        <li><a href="../suppliers/suppliers.html">Fournisseurs</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="../orders/orders.html">Commandes</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <h1>Gestion des Clients</h1>
+
+    <div class="card">
+      <form id="clientForm" class="form">
+        <input class="form-control" id="nom" placeholder="Nom" required>
+        <input class="form-control" id="email" placeholder="Email" required>
+        <input class="form-control" id="telephone" placeholder="Téléphone" required>
+        <input class="form-control" id="ville" placeholder="Ville" required>
+        <button class="btn primary" type="submit">Ajouter</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <input class="form-control" id="search" placeholder="Rechercher un client">
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Ville</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="clientTable"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script src="../../assets/js/auth.js"></script>
+<script src="clients.js"></script>
+</body>
+</html>
