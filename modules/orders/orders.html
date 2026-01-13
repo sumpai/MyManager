@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Commandes | MyManager</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MyManager</div>
+  <div class="nav-actions">
+    <button id="logoutBtn">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <aside class="sidebar">
+    <ul>
+      <li><a href="../../dashboard.html">Dashboard</a></li>
+	  <li><a href="../categories/categories.html">Catégories</a></li>
+      <li><a href="../products/products.html">Produits</a></li>
+	  <li><a href="../clients/clients.html">Clients</a></li>	  
+      <li><a href="orders.html" class="active">Commandes</a></li>
+	  <li><a href="../suppliers/suppliers.html">Fournisseurs</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <h1>Commandes</h1>
+
+    <div class="card">
+      <form id="orderForm" class="form">
+        <input class="form-control" type="text" id="customer" placeholder="Client" required>
+        <input class="form-control" type="date" id="date" required>
+        <select class="form-control" id="status" required>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <input class="form-control" type="number" id="total" placeholder="Total (MAD)" required>
+        <button class="btn primary" type="submit">Ajouter</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="table-controls">
+        <input class="form-control" type="text" id="searchInput" placeholder="Rechercher par client">
+        <select class="form-control" id="sortSelect">
+          <option value="">Trier par</option>
+          <option value="date">Date</option>
+          <option value="total">Total</option>
+        </select>
+        <button class="btn" id="exportCSVBtn" type="button">Exporter CSV</button>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+
+      <div class="pagination">
+        <button class="btn" id="prevBtn" type="button">Précédent</button>
+        <span id="pageInfo"></span>
+        <button class="btn" id="nextBtn" type="button">Suivant</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/js/auth.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

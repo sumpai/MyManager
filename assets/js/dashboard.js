@@ -1,144 +1,81 @@
-// Example products data
-const products = [
-  { id: 1, name: "Clavier", price: 250, stock: 15 },
-  { id: 2, name: "Souris", price: 120, stock: 40 },
-  { id: 3, name: "Écran", price: 1800, stock: 8 },
-  { id: 4, name: "Casque", price: 300, stock: 25 },
-  { id: 5, name: "Webcam", price: 500, stock: 12 },
-  { id: 6, name: "Micro", price: 450, stock: 18 }
-];
+// Load data from localStorage
+const products = JSON.parse(localStorage.getItem("products")) || [];
+const orders = JSON.parse(localStorage.getItem("orders")) || [];
+const categories = JSON.parse(localStorage.getItem("categories")) || [];
 
-// Update cards
-document.getElementById("totalProducts").innerText = `Total produits: ${products.length}`;
-document.getElementById("lowStock").innerText = `Produits stock faible: ${products.filter(p => p.stock < 15).length}`;
-document.getElementById("totalStock").innerText = `Stock total: ${products.reduce((acc, p) => acc + p.stock, 0)}`;
+// ---- KPI CARDS ----
+document.getElementById("totalProducts").innerText = products.length;
+document.getElementById("totalOrders").innerText = orders.length;
 
-// Bar Chart - Stock per product
-const ctxBar = document.getElementById('barChart').getContext('2d');
-new Chart(ctxBar, {
-  type: 'bar',
+const totalRevenue = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+document.getElementById("totalRevenue").innerText = totalRevenue + " MAD";
+
+// Orders by status
+const statusCount = { Pending: 0, Completed: 0, Cancelled: 0 };
+orders.forEach(o => {
+  if (statusCount[o.status] !== undefined) statusCount[o.status]++;
+});
+
+// Products by category
+const productsByCategory = {};
+products.forEach(p => {
+  const cat = p.category || "Autre";
+  productsByCategory[cat] = (productsByCategory[cat] || 0) + 1;
+});
+
+// ---- CHART 1 : Orders by Status (Pie) ----
+new Chart(document.getElementById("ordersStatusChart"), {
+  type: "pie",
   data: {
-    labels: products.map(p => p.name),
+    labels: Object.keys(statusCount),
     datasets: [{
-      label: 'Stock par produit',
-      data: products.map(p => p.stock),
-      backgroundColor: 'rgba(54, 162, 235, 0.6)'
+      data: Object.values(statusCount),
     }]
   }
 });
 
-// Pie Chart - Products in stock vs low stock
-const lowStockCount = products.filter(p => p.stock < 15).length;
-const highStockCount = products.length - lowStockCount;
-
-const ctxPie = document.getElementById('pieChart').getContext('2d');
-new Chart(ctxPie, {
-  type: 'pie',
+// ---- CHART 2 : Revenue per Order (Bar) ----
+new Chart(document.getElementById("revenueChart"), {
+  type: "bar",
   data: {
-    labels: ['Stock faible', 'Stock suffisant'],
+    labels: orders.map(o => "Order " + o.id),
     datasets: [{
-      data: [lowStockCount, highStockCount],
-      backgroundColor: ['rgba(255, 99, 132, 0.6)', 'rgba(75, 192, 192, 0.6)']
+      label: "Revenue",
+      data: orders.map(o => o.total)
     }]
   }
 });
 
-// Line Chart - Price progression
-const ctxLine = document.getElementById('lineChart').getContext('2d');
-new Chart(ctxLine, {
-  type: 'line',
+// ---- CHART 3 : Products per Category (Doughnut) ----
+new Chart(document.getElementById("categoryChart"), {
+  type: "doughnut",
   data: {
-    labels: products.map(p => p.name),
+    labels: Object.keys(productsByCategory),
     datasets: [{
-      label: 'Prix par produit',
-      data: products.map(p => p.price),
-      borderColor: 'rgba(255, 159, 64, 1)',
-      fill: false
+      data: Object.values(productsByCategory)
     }]
   }
 });
-// Existing products array
-let filteredProducts = [...products]; // copy for filtering
 
-// Function to update all charts dynamically
-function updateCharts(data) {
-  // Update cards
-  document.getElementById("totalProducts").innerText = `Total produits: ${data.length}`;
-  document.getElementById("lowStock").innerText = `Produits stock faible: ${data.filter(p => p.stock < 15).length}`;
-  document.getElementById("totalStock").innerText = `Stock total: ${data.reduce((acc, p) => acc + p.stock, 0)}`;
+// ---- CHART 4 : Orders over time (Line) ----
+new Chart(document.getElementById("ordersLineChart"), {
+  type: "line",
+  data: {
+    labels: orders.map(o => o.date),
+    datasets: [{
+      label: "Orders",
+      data: orders.map(() => 1)
+    }]
+  }
+});
 
-  // Destroy old charts if they exist
-  if (window.barChart) window.barChart.destroy();
-  if (window.pieChart) window.pieChart.destroy();
-  if (window.lineChart) window.lineChart.destroy();
-  if (window.donutChart) window.donutChart.destroy();
-  if (window.scatterChart) window.scatterChart.destroy();
-
-  // Bar Chart
-  const ctxBar = document.getElementById('barChart').getContext('2d');
-  window.barChart = new Chart(ctxBar, {
-    type: 'bar',
-    data: {
-      labels: data.map(p => p.name),
-      datasets: [{ label: 'Stock par produit', data: data.map(p => p.stock), backgroundColor: 'rgba(54, 162, 235, 0.6)' }]
-    }
-  });
-
-  // Pie Chart
-  const lowStockCount = data.filter(p => p.stock < 15).length;
-  const highStockCount = data.length - lowStockCount;
-  const ctxPie = document.getElementById('pieChart').getContext('2d');
-  window.pieChart = new Chart(ctxPie, {
-    type: 'pie',
-    data: { labels: ['Stock faible', 'Stock suffisant'], datasets: [{ data: [lowStockCount, highStockCount], backgroundColor: ['rgba(255,99,132,0.6)','rgba(75,192,192,0.6)'] }] }
-  });
-
-  // Line Chart
-  const ctxLine = document.getElementById('lineChart').getContext('2d');
-  window.lineChart = new Chart(ctxLine, {
-    type: 'line',
-    data: { labels: data.map(p => p.name), datasets: [{ label: 'Prix par produit', data: data.map(p => p.price), borderColor: 'rgba(255,159,64,1)', fill: false }] }
-  });
-
-  // Donut Chart – Price ranges
-  const cheap = data.filter(p => p.price < 200).length;
-  const mid = data.filter(p => p.price >= 200 && p.price < 500).length;
-  const expensive = data.filter(p => p.price >= 500).length;
-  const ctxDonut = document.getElementById('donutChart').getContext('2d');
-  window.donutChart = new Chart(ctxDonut, {
-    type: 'doughnut',
-    data: {
-      labels: ['<200', '200-499', '≥500'],
-      datasets: [{ data: [cheap, mid, expensive], backgroundColor: ['#FF6384','#36A2EB','#FFCE56'] }]
-    }
-  });
-
-  // Scatter Chart – Price vs Stock
-  const ctxScatter = document.getElementById('scatterChart').getContext('2d');
-  window.scatterChart = new Chart(ctxScatter, {
-    type: 'scatter',
-    data: {
-      datasets: [{
-        label: 'Prix vs Stock',
-        data: data.map(p => ({ x: p.stock, y: p.price })),
-        backgroundColor: 'rgba(153,102,255,0.6)'
-      }]
-    },
-    options: {
-      scales: {
-        x: { title: { display: true, text: 'Stock' } },
-        y: { title: { display: true, text: 'Prix' } }
-      }
-    }
-  });
-}
-
-// Initial chart render
-updateCharts(filteredProducts);
-
-// Filter button
-document.getElementById('applyFilter').addEventListener('click', () => {
-  const limit = parseInt(document.getElementById('stockFilter').value);
-  filteredProducts = products.filter(p => p.stock <= limit);
-  updateCharts(filteredProducts);
+// ---- CHART 5 : Products Stock (Scatter) ----
+new Chart(document.getElementById("stockScatterChart"), {
+  type: "scatter",
+  data: {
+    datasets: [{
+      label: "Stock vs Price",
+      data: products.map(p => ({ x: p.stock, y: p.price }))
+    }]
+  }
 });

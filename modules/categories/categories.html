@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catégories | MyManager</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MyManager</div>
+  <div class="nav-actions">
+    <button id="logoutBtn">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <aside class="sidebar">
+    <ul>
+      <li><a href="../../dashboard.html">Dashboard</a></li>
+      <li><a href="categories.html" class="active">Catégories</a></li>
+      <li><a href="../products/products.html">Produits</a></li>
+      <li><a href="../clients/clients.html">Clients</a></li>
+	  <li><a href="../orders/orders.html">Commandes</a></li>
+	  <li><a href="../suppliers/suppliers.html">Fournisseurs</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <h1>Catégories</h1>
+
+    <div class="card">
+      <form id="categoryForm" class="form">
+        <input class="form-control" type="text" id="name" placeholder="Nom de la catégorie" required>
+        <input class="form-control" type="text" id="description" placeholder="Description" required>
+        <button class="btn primary" type="submit">Ajouter</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="table-controls">
+        <input class="form-control" type="text" id="searchInput" placeholder="Rechercher par nom">
+        <select class="form-control" id="sortSelect">
+          <option value="">Trier par</option>
+          <option value="name">Nom</option>
+        </select>
+        <button class="btn" id="exportCSVBtn" type="button">Exporter CSV</button>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="categoriesTableBody"></tbody>
+      </table>
+
+      <div class="pagination">
+        <button class="btn" id="prevBtn" type="button">Précédent</button>
+        <span id="pageInfo"></span>
+        <button class="btn" id="nextBtn" type="button">Suivant</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/js/auth.js"></script>
+<script src="categories.js"></script>
+</body>
+</html>

@@ -1,21 +1,12 @@
-// Récupérer ID
-const params = new URLSearchParams(window.location.search);
-const id = parseInt(params.get("id"));
-
-// Récupérer produit
-const products = [
-  { id: 1, name: "Clavier", price: 250, stock: 15 },
-  { id: 2, name: "Souris", price: 120, stock: 40 },
-  { id: 3, name: "Écran", price: 1800, stock: 8 },
-  { id: 4, name: "Casque", price: 300, stock: 25 },
-  { id: 5, name: "Webcam", price: 500, stock: 12 },
-  { id: 6, name: "Micro", price: 450, stock: 18 }
-];
-
+const id = Number(new URLSearchParams(window.location.search).get("id"));
+const products = JSON.parse(localStorage.getItem("products")) || [];
 const product = products.find(p => p.id === id);
+
 const container = document.getElementById("productDetails");
 
-if (product) {
+if (!product) {
+  container.innerHTML = "<p>Produit introuvable.</p>";
+} else {
   container.innerHTML = `
     <p><strong>ID :</strong> ${product.id}</p>
     <p><strong>Nom :</strong> ${product.name}</p>
@@ -23,13 +14,20 @@ if (product) {
     <p><strong>Stock :</strong> ${product.stock}</p>
   `;
 }
-
-// Export PDF simple
 document.getElementById("exportPDFBtn").onclick = () => {
-  const content = container.innerText;
-  const blob = new Blob([content], { type: "application/pdf" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = `produit_${product.id}.pdf`;
-  link.click();
+  if (!product) return;
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(16);
+  doc.text("Fiche Produit", 14, 20);
+
+  doc.setFontSize(12);
+  doc.text(`ID: ${product.id}`, 14, 35);
+  doc.text(`Nom: ${product.name}`, 14, 45);
+  doc.text(`Prix: ${product.price} DH`, 14, 55);
+  doc.text(`Stock: ${product.stock}`, 14, 65);
+
+  doc.save(`produit_${product.id}.pdf`);
 };

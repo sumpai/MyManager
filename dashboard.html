@@ -18,11 +18,11 @@
     <aside class="sidebar">
       <ul>
         <li><a href="dashboard.html">Dashboard</a></li>
+		<li><a href="../MyManager/modules/categories/categories.html">Catégories</a></li>
         <li><a href="../MyManager/modules/products/products.html">Produits</a></li>
-        <li><a href="../MyManager/modules/categories/categories.html">Catégories</a></li>
-        <li><a href="../MyManager/modules/suppliers/suppliers.html">Fournisseurs</a></li>
         <li><a href="../MyManager/modules/clients/clients.html">Clients</a></li>
         <li><a href="../MyManager/modules/orders/orders.html">Commandes</a></li>
+		<li><a href="modules/suppliers/suppliers.html">Fournisseurs</a></li>
       </ul>
     </aside>
 
@@ -31,15 +31,17 @@
 
       <!-- Cards -->
       <div class="cards">
-        <div class="card" id="totalProducts">Total produits: 0</div>
-        <div class="card" id="lowStock">Produits stock faible: 0</div>
-        <div class="card" id="totalStock">Stock total: 0</div>
+		<div class="card">Produits: <span id="totalProducts"></span></div>
+		<div class="card">Commandes: <span id="totalOrders"></span></div>
+		<div class="card">Revenus: <span id="totalRevenue"></span></div>
       </div>
 
       <!-- Graphiques -->
-      <canvas id="barChart" width="400" height="200"></canvas>
-      <canvas id="pieChart" width="400" height="200"></canvas>
-      <canvas id="lineChart" width="400" height="200"></canvas>
+	<canvas id="ordersStatusChart"></canvas>
+	<canvas id="revenueChart"></canvas>
+	<canvas id="categoryChart"></canvas>
+	<canvas id="ordersLineChart"></canvas>
+	<canvas id="stockScatterChart"></canvas>
 	  <!-- Add this inside <main class="content"> after existing charts -->
 
 		<!-- Donut Chart -->
