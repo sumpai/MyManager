@@ -4,21 +4,57 @@
   <meta charset="UTF-8">
   <title>MyManager | Login</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+  <script src="https://cdn.tailwindcss.com"></script>  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 <body class="login-page">
+<script src="https://cdn.tailwindcss.com"></script>
 
-  <div class="login-container">
-    <h2>MyManager</h2>
+<div class="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col">
 
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Username" required>
-      <input type="password" id="password" placeholder="Password" required>
-      <button type="submit">Login</button>
-    </form>
+  <!-- Logo at the top -->
+  <div class="flex justify-center py-100 relative">
+  <div class="absolute w-[480px] h-[480px] bg-blue-500/30 blur-3xl rounded-full"></div>
+  <img src="assets/img/logo.png" class="w-[400px] relative z-10">
+</div>
 
-    <p id="loginError" class="error"></p>
+
+  <!-- Centered login -->
+  <div class="flex flex-1 items-center justify-center">
+    <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md">
+
+      <h1 class="text-2xl font-bold text-center mb-2">Welcome back</h1>
+      <p class="text-gray-500 text-center mb-8">
+        Sign in to MyManager
+      </p>
+
+      <form id="loginForm" class="space-y-4">
+        <input class="w-full p-3 border rounded-lg" id="username" placeholder="Username" required>
+        <input class="w-full p-3 border rounded-lg" id="password" type="password" placeholder="Password" required>
+
+        <button id="loginBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold">
+          Sign in
+        </button>
+      </form>
+
+      <p class="text-center text-gray-400 mt-6 text-sm">
+        Demo: admin / admin
+      </p>
+
+    </div>
   </div>
 
-  <script src="assets/js/auth.js"></script>
+</div>
+
+<script src="assets/js/auth.js"></script>
+
 </body>
 </html>

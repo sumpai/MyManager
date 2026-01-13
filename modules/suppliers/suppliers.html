@@ -4,42 +4,55 @@
   <meta charset="UTF-8">
   <title>Fournisseurs | MyManager</title>
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 <body>
 
 <nav class="navbar">
-  <div class="logo">MyManager</div>
+  <div class="logo">
+  <img src="../../assets/img/logo.png" class="logo-img">
+  
+</div>
+
   <div class="nav-actions">
-    <button id="logoutBtn">Logout</button>
+    <button id="logoutBtn" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" type="button">Logout</button>
   </div>
 </nav>
 
 <div class="container">
   <aside class="sidebar">
     <ul>
-      <li><a href="../../dashboard.html">Dashboard</a></li>
-      <li><a href="../categories/categories.html">Catégories</a></li>
-      <li><a href="../products/products.html">Produits</a></li>
-      <li><a href="../clients/clients.html">Clients</a></li>
-	  <li><a href="../orders/orders.html">Commandes</a></li>
-      <li><a href="suppliers.html" class="active">Fournisseurs</a></li>
+      <li><a href="../../dashboard.html"><i class="fa-solid fa-chart-line"></i>
+			<span>Dashboard</span></a></li>
+      <li><a href="../categories/categories.html"><i class="fa-solid fa-tags"></i>
+			<span>Catégories</span></a></li>
+      <li><a href="../products/products.html"><i class="fa-solid fa-box"></i>
+				<span>Produits</span></a></li>
+      <li><a href="../clients/clients.html"><i class="fa-solid fa-users"></i>
+			<span>Clients</span></a></li>
+	  <li><a href="../orders/orders.html"><i class="fa-solid fa-receipt"></i>
+			<span>Commandes</span></a></li>
+      <li><a href="suppliers.html" class="active"><i class="fa-solid fa-truck"></i>
+			<span>Fournisseurs</span></a></li>
     </ul>
   </aside>
 
   <main class="content">
     <h1>Fournisseurs</h1>
 
-    <div class="card">
+    <div class="card bg-white shadow-lg rounded-xl p-6 mb-6">
       <form id="supplierForm" class="form">
         <input class="form-control" type="text" id="name" placeholder="Nom fournisseur" required>
         <input class="form-control" type="email" id="email" placeholder="Email" required>
         <input class="form-control" type="text" id="phone" placeholder="Téléphone" required>
         <input class="form-control" type="text" id="city" placeholder="Ville" required>
-        <button class="btn primary" type="submit">Ajouter</button>
+        <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Ajouter</button>
       </form>
     </div>
 
-    <div class="card">
+    <div class="card bg-white shadow-lg rounded-xl p-6 mb-6">
       <div class="table-controls">
         <input class="form-control" type="text" id="searchInput" placeholder="Rechercher par nom/ville">
         <select class="form-control" id="sortSelect">
@@ -47,27 +60,27 @@
           <option value="name">Nom</option>
           <option value="city">Ville</option>
         </select>
-        <button class="btn" id="exportCSVBtn" type="button">Exporter CSV</button>
+        <button id="exportCSVBtn" type="button" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Exporter CSV</button>
       </div>
 
-      <table class="table">
+      <table class="table w-full border border-gray-200 rounded-lg overflow-hidden">
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Email</th>
-            <th>Téléphone</th>
-            <th>Ville</th>
-            <th>Actions</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">ID</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">Nom</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">Email</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">Téléphone</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">Ville</th>
+            <th class="bg-gray-100 text-left p-3 font-semibold">Actions</th>
           </tr>
         </thead>
         <tbody id="suppliersTableBody"></tbody>
       </table>
 
       <div class="pagination">
-        <button class="btn" id="prevBtn" type="button">Précédent</button>
+        <button id="prevBtn" type="button"class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Précédent</button>
         <span id="pageInfo"></span>
-        <button class="btn" id="nextBtn" type="button">Suivant</button>
+        <button id="nextBtn" type="button" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Suivant</button>
       </div>
     </div>
   </main>

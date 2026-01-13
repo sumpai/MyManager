@@ -4,25 +4,40 @@
   <meta charset="UTF-8">
   <title>Dashboard - MyManager</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <nav class="navbar">
-    <div class="logo">MyManager</div>
+   <div class="logo">
+  <img src="assets/img/logo.png" class="logo-img">
+</div>
+
     <div class="nav-actions">
-      <button id="logoutBtn">Logout</button>
+      <button id="logoutBtn" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" type="button">
+Logout</button>
     </div>
   </nav>
 
   <div class="container">
     <aside class="sidebar">
       <ul>
-        <li><a href="dashboard.html">Dashboard</a></li>
-		<li><a href="../MyManager/modules/categories/categories.html">Catégories</a></li>
-        <li><a href="../MyManager/modules/products/products.html">Produits</a></li>
-        <li><a href="../MyManager/modules/clients/clients.html">Clients</a></li>
-        <li><a href="../MyManager/modules/orders/orders.html">Commandes</a></li>
-		<li><a href="modules/suppliers/suppliers.html">Fournisseurs</a></li>
+        <a href="../../dashboard.html" class="active">
+			<i class="fa-solid fa-chart-line"></i>
+			<span>Dashboard</span>
+		</a>
+
+		<li><a href="../MyManager/modules/categories/categories.html"><i class="fa-solid fa-tags"></i>
+			<span>Catégories</span></a></li>
+        <li><a href="../MyManager/modules/products/products.html"><i class="fa-solid fa-box"></i>
+				<span>Produits</span></a></li>
+        <li><a href="../MyManager/modules/clients/clients.html"><i class="fa-solid fa-users"></i>
+			<span>Clients</span></a></li>
+        <li><a href="../MyManager/modules/orders/orders.html"><i class="fa-solid fa-receipt"></i>
+			<span>Commandes</span></a></li>
+		<li><a href="modules/suppliers/suppliers.html"><i class="fa-solid fa-truck"></i>
+			<span>Fournisseurs</span></a></li>
       </ul>
     </aside>
 
@@ -31,9 +46,21 @@
 
       <!-- Cards -->
       <div class="cards">
-		<div class="card">Produits: <span id="totalProducts"></span></div>
-		<div class="card">Commandes: <span id="totalOrders"></span></div>
-		<div class="card">Revenus: <span id="totalRevenue"></span></div>
+			<div class="card bg-blue-50 p-6 rounded-xl shadow">
+			<p class="text-gray-500">Produits</p>
+			<p class="text-3xl font-bold" id="totalProducts"></p>
+	   </div>
+
+		<div class="cards">
+			<div class="card bg-blue-50 p-6 rounded-xl shadow">
+			<p class="text-gray-500">Commandes</p>
+			<p class="text-3xl font-bold" id="totalOrders"></p>
+	   </div>
+		<div class="cards">
+			<div class="card bg-blue-50 p-6 rounded-xl shadow">
+			<p class="text-gray-500">Revenus</p>
+			<p class="text-3xl font-bold" id="totalRevenue"></p>
+	   </div>
       </div>
 
       <!-- Graphiques -->
@@ -53,7 +80,8 @@
 		<!-- Filter -->
 		<label for="stockFilter">Filtrer par stock &lt; </label>
 		<input type="number" id="stockFilter" value="50">
-		<button id="applyFilter">Appliquer filtre</button>
+		<button class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+Appliquer filtre</button>
 
     </main>
   </div>

@@ -1,6 +1,9 @@
 /* =========================
    LOGIN
 ========================= */
+window.__authLoaded = true;
+console.log("auth.js loaded");
+
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -39,11 +42,30 @@ if (!isLoginPage) {
 /* =========================
    LOGOUT
 ========================= */
-const logoutBtn = document.getElementById("logoutBtn");
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#logoutBtn, .logout");
+  if (!btn) return;
 
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("loggedIn");
-    window.location.href = "index.html";
-  });
-}
+  e.preventDefault();
+
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("isLoggedIn");
+  localStorage.removeItem("user");
+
+  let target;
+
+  if (window.location.protocol === "file:") {
+    // Local file mode: use relative URL from current page
+    target = window.location.pathname.includes("/modules/")
+      ? "../../index.html"
+      : "index.html";
+  } else if (window.location.hostname.includes("github.io")) {
+    // GitHub Pages project site
+    target = "/MyManager/index.html";
+  } else {
+    // Normal server
+    target = "/index.html";
+  }
+
+  window.location.href = new URL(target, window.location.href).href;
+});

@@ -77,7 +77,16 @@ function renderOrders() {
       <td>${order.id}</td>
       <td>${order.customer}</td>
       <td>${order.date}</td>
-      <td>${order.status}</td>
+      <td>
+  <span class="${
+    order.status === 'Completed' ? 'bg-green-100 text-green-700' :
+    order.status === 'Pending' ? 'bg-yellow-100 text-yellow-700' :
+    'bg-red-100 text-red-700'
+  } px-3 py-1 rounded-full text-sm font-semibold">
+    ${order.status}
+  </span>
+</td>
+
       <td>${order.total} MAD</td>
       <td>
         <button class="edit-btn" data-id="${order.id}">Modifier</button>

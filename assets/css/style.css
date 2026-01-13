@@ -211,3 +211,91 @@ body {
   border-bottom: 1px solid #ddd;
 }
 
+/* Sidebar tabs (menu links) */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 6px 0;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #e5e7eb;              /* light text */
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar a:active {
+  transform: scale(0.98);
+}
+
+/* Active tab */
+.sidebar a.active {
+  background: rgba(37, 99, 235, 0.25); /* blue tint */
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+/* Make sidebar background look modern (optional) */
+.sidebar {
+  background: #111827; /* slate-900 */
+  padding: 14px;
+}
+
+/* Force consistent sidebar width everywhere */
+.container {
+  display: flex;
+  align-items: stretch;
+}
+
+.sidebar {
+  flex: 0 0 260px;   /* fixed width */
+  width: 260px;
+  min-width: 260px;
+  box-sizing: border-box;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;      /* prevents weird shrinking */
+}
+
+/* Keep sidebar visible while scrolling */
+.sidebar {
+  position: sticky;
+  top: 0;                /* stick to top of viewport */
+  height: 100vh;         /* full viewport height */
+  overflow-y: auto;      /* sidebar scrolls if menu grows */
+}
+
+/* If navbar is fixed, use its height instead:
+.sidebar { top: 64px; height: calc(100vh - 64px); }
+*/
+
+/* Logo positioning */
+.logo {
+  padding: 0px 0px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 300px;      /* your chosen size */
+  width: auto;
+  object-fit: contain;
+  margin-left: -80px;   /* move left */
+  margin-top: 15px;    /* move up */
+}
